@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  backend:
+    image: ghcr.io/didanputra53/web-beras-backend:latest
+    build: ./backend
+    container_name: web-beras-backend
+    ports:
+      - "${BACKEND_PORT}:${BACKEND_PORT}"
+    environment:
+      - PORT=${BACKEND_PORT}
+      - NODE_ENV=${NODE_ENV}
+      # Gunakan DB_URI dari Atlas atau local jika ada container mongo
+      - DB_URI=${DB_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRES_TIME=${JWT_EXPIRES_TIME}
+      - JWT_COOKIE_EXPIRATION=${JWT_COOKIE_EXPIRATION}
+      - COOKIE_SECURE=${COOKIE_SECURE}
+      # Izinkan frontend mengakses backend
+      - origin_url=${ORIGIN_URL}
+    networks:
+      - beras-network
+
+  frontend:
+    image: ghcr.io/didanputra53/web-beras-frontend:latest
+    build:
+      context: ./web-beras-app
+      args:
+        API_URL_PRODUCTION: ${API_URL_PRODUCTION}
+    container_name: web-beras-frontend
+    ports:
+      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
+    environment:
+      - PORT=${FRONTEND_PORT}
+      - HOSTNAME=0.0.0.0
+      # Override environment variables untuk runtime
+      - API_URL_PRODUCTION=${API_URL_PRODUCTION}
+      - NODE_ENV=${NODE_ENV}
+    depends_on:
+      - backend
+    networks:
+      - beras-network
+
+networks:
+  beras-network:
+    driver: bridge

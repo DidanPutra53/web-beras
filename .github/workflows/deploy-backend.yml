@@ -1,0 +1,36 @@
+name: Deploy Backend
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["backend/**"] # HANYA jalan jika folder backend berubah
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: didanputra53
+          password: ${{ secrets.GH_PAT }}
+
+      - name: Build and push Backend
+        uses: docker/build-push-action@v4
+        with:
+          context: ./backend
+          push: true
+          tags: ${{ env.REGISTRY }}/didanputra53/web-beras-backend:latest
+

@@ -1,0 +1,20 @@
+# Base image
+FROM node:20-alpine
+
+# Set working directory for backend
+WORKDIR /app
+
+# Copy backend package.json
+COPY package*.json ./
+
+# Install production dependencies only
+RUN npm install --omit=dev
+
+COPY . .
+
+EXPOSE 4000
+
+# Gunakan node langsung (bukan nodemon) untuk production
+
+CMD [ "node", "app.js" ]
+

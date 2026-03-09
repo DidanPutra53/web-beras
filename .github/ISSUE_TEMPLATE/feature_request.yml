@@ -1,0 +1,54 @@
+name: Issue
+description: Create a simple issue in English.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please write this issue in English.
+        Use this title format: `<type>: <short summary>`.
+        Example title: `feat: add filtering on product table`.
+
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Change Type
+      description: Select one type for this request.
+      options:
+        - feat
+        - fix
+        - chore
+        - refactor
+        - docs
+        - style
+        - test
+        - perf
+        - ci
+        - build
+        - revert
+    validations:
+      required: true
+
+  - type: input
+    id: short_summary
+    attributes:
+      label: Short Summary
+      description: One-line summary of the request.
+      placeholder: add filtering on product table
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe what needs to be done and the expected outcome.
+      placeholder: Explain the request, expected behavior, and any important constraints.
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional Context (Optional)
+      description: Add links, screenshots, or notes if available.
+      placeholder: Related links, screenshots, references, or notes.
